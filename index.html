@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ed">
+    <meta name="description" content="A shared daily gratitude journal for your group.">
+    <title>Daily Gratitude</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Daily Gratitude home">
+          <span class="wordmark-icon" aria-hidden="true">✳</span>
+          <span>little things</span>
+        </a>
+      </header>
+
+      <section id="setup-notice" class="notice" role="status" hidden>
+        <h2>One small setup step</h2>
+        <p>Add your Supabase project URL and public anon key to <code>config.js</code>, then follow the setup guide in the README.</p>
+      </section>
+
+      <p id="app-message" class="form-message" role="status" hidden></p>
+
+      <section id="journal-view" hidden>
+        <div class="journal-heading">
+          <div class="eyebrow">Your shared journal</div>
+          <h1>Today, we’re grateful for…</h1>
+          <p id="today-label" class="intro"></p>
+        </div>
+
+        <form id="entry-form" class="entry-card">
+          <label for="display-name">Your name</label>
+          <input id="display-name" name="display-name" type="text" maxlength="60" autocomplete="nickname" required>
+          <label for="entry-content">What’s one good thing from today?</label>
+          <textarea id="entry-content" name="entry-content" rows="4" maxlength="1000" placeholder="It can be something big or beautifully ordinary…" required></textarea>
+          <div class="entry-footer">
+            <span id="entry-count" class="entry-count">0 / 1000</span>
+            <button id="save-entry" class="primary-button" type="submit">Save today’s note <span aria-hidden="true">→</span></button>
+          </div>
+          <p id="entry-message" class="form-message" role="status"></p>
+        </form>
+
+        <section class="entries-section" aria-labelledby="entries-heading">
+          <div class="entries-title">
+            <h2 id="entries-heading">A little good, together</h2>
+            <span id="entry-total" class="entry-total"></span>
+          </div>
+          <div id="entries-list" class="entries-list" aria-live="polite"></div>
+        </section>
+      </section>
+      <footer class="footer">One day at a time <span aria-hidden="true">✳</span></footer>
+    </main>
+  </body>
+</html>
