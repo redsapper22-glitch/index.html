@@ -11,6 +11,7 @@
   const entryTotal = document.querySelector("#entry-total");
   const nameInput = document.querySelector("#display-name");
   const saveButton = document.querySelector("#save-entry");
+  const clearButton = document.querySelector("#clear-entries");
 
   const configured = Boolean(
     config.supabaseUrl &&
@@ -25,6 +26,7 @@
   const client = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
   journalView.hidden = false;
   saveButton.disabled = true;
+  clearButton.disabled = true;
   const date = new Date().toISOString().slice(0, 10);
   document.querySelector("#today-label").textContent = new Intl.DateTimeFormat(undefined, {
     weekday: "long", month: "long", day: "numeric"
@@ -129,6 +131,7 @@
     updateCount();
     await loadJournal();
     saveButton.disabled = false;
+    clearButton.disabled = false;
   }
 
   function updateCount() {
@@ -136,6 +139,32 @@
   }
 
   entryContent.addEventListener("input", updateCount);
+
+  clearButton.addEventListener("click", async () => {
+    const confirmed = window.confirm(
+      "Permanently delete every post in this journal? Anyone with the shared link can do this. This cannot be undone."
+    );
+    if (!confirmed) return;
+
+    clearButton.disabled = true;
+    saveButton.disabled = true;
+    setMessage(entryMessage, "Clearing all posts…");
+    const { error } = await client
+      .from("entries")
+      .delete()
+      .not("id", "is", null);
+    clearButton.disabled = false;
+    saveButton.disabled = false;
+    if (error) {
+      setMessage(entryMessage, `Could not clear the posts: ${error.message}`, true);
+      return;
+    }
+
+    entryContent.value = "";
+    updateCount();
+    setMessage(entryMessage, "All posts have been cleared.");
+    await loadJournal();
+  });
 
   entryForm.addEventListener("submit", async event => {
     event.preventDefault();
