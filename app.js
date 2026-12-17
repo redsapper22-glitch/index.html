@@ -25,15 +25,12 @@
   const client = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
   journalView.hidden = false;
   saveButton.disabled = true;
-  const localDate = () => {
-    const now = new Date();
-    const offset = now.getTimezoneOffset() * 60000;
-    return new Date(now.getTime() - offset).toISOString().slice(0, 10);
-  };
-  const date = localDate();
+  const date = new Date().toISOString().slice(0, 10);
   document.querySelector("#today-label").textContent = new Intl.DateTimeFormat(undefined, {
     weekday: "long", month: "long", day: "numeric"
-  }).format(new Date(`${date}T12:00:00`));
+  }).format(new Date(`${date}T12:00:00`)) + " · UTC";
+  const nextUtcMidnight = Date.parse(`${date}T00:00:00.000Z`) + 24 * 60 * 60 * 1000;
+  window.setTimeout(() => window.location.reload(), nextUtcMidnight - Date.now() + 1000);
 
   function setMessage(element, text, isError = false) {
     element.textContent = text;
