@@ -133,11 +133,6 @@ textarea::placeholder { color: #a0a9a0; }
 .entries-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
 .entries-title h2 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: 23px; font-weight: 500; letter-spacing: -.025em; }
 .entry-total { color: var(--muted); font-size: 12px; }
-.clear-posts { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 14px; }
-.clear-posts p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
-.danger-button { flex: 0 0 auto; padding: 8px 11px; border: 1px solid #d5aaa2; border-radius: 8px; background: transparent; color: #994438; font-size: 12px; font-weight: 600; }
-.danger-button:hover { background: #fff3f0; }
-.danger-button:disabled { cursor: wait; opacity: .65; }
 .entries-list { display: grid; gap: 12px; }
 .entry-item { padding: 18px 20px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255, 254, 250, .85); }
 .entry-item-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 9px; }
@@ -165,5 +160,4 @@ code { padding: 2px 5px; border-radius: 4px; background: rgba(0, 0, 0, .05); }
   .entry-footer .primary-button { width: 100%; }
   .entry-item { padding: 16px; }
   .entry-time { font-size: 10px; }
-  .clear-posts { align-items: flex-start; }
 }

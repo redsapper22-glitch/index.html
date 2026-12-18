@@ -1,24 +1,30 @@
 drop policy if exists "Signed-in members can clear all entries" on public.entries;
+revoke delete on public.entries from authenticated;
 
-create policy "Signed-in members can clear all entries"
-  on public.entries for delete to authenticated
-  using (true);
+create extension if not exists pg_cron with schema pg_catalog;
 
-grant delete on public.entries to authenticated;
+delete from public.entries
+where entry_date < (now() at time zone 'UTC')::date;
 
 do $$
 declare
-  cleanup_job_id bigint;
+  existing_job record;
 begin
-  if to_regclass('cron.job') is not null then
-    execute
-      'select jobid from cron.job where jobname = $1'
-      into cleanup_job_id
-      using 'daily-gratitude-entry-cleanup';
+  for existing_job in
+    select jobid
+    from cron.job
+    where jobname = 'daily-gratitude-entry-cleanup'
+  loop
+    perform cron.unschedule(existing_job.jobid);
+  end loop;
 
-    if cleanup_job_id is not null then
-      execute 'select cron.unschedule($1)' using cleanup_job_id;
-    end if;
-  end if;
+  perform cron.schedule(
+    'daily-gratitude-entry-cleanup',
+    '0 0 * * *',
+    $job$
+      delete from public.entries
+      where entry_date < (now() at time zone 'UTC')::date;
+    $job$
+  );
 end;
 $$;
